@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>Prueba de Fecha</title>
+
+    <style>
+        body {
+            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+            background-color: #f4f4f9;
+            
+            display: flex; 
+            flex-direction: column; 
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        h2 {
+            color: #313a5d;
+            text-align: center;
+            margin-bottom: 20px; 
+        }
+
+        #mensaje {
+            color: #0b2239; 
+            background-color: #97ccde;
+            
+            padding: 15px 30px;
+            border-radius: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); 
+            text-align: center;
+            font-size: 1.1rem; 
+            font-weight: bold; 
+            width: fit-content;
+            margin: 0;
+        }
+
+    </style>
+</head>
+<body>
+
+    <h2>Fecha de Hoy</h2>
+    
+    <p id="mensaje"></p>
+
+    <script>
+        let dia;
+
+        switch (new Date().getDay()){
+            case 0: dia = "Domingo"; break;
+            case 1: dia = "Lunes"; break;
+            case 2: dia = "Martes"; break;
+            case 3: dia = "Miércoles"; break;
+            case 4: dia = "Jueves"; break;
+            case 5: dia = "Viernes"; break;
+            case 6: dia = "Sábado"; break;
+        }
+
+        const d = new Date();
+        const meses = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
+        "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+        let mes = meses[d.getMonth()];
+        let numDia = d.getDate();
+        let anio = d.getFullYear();
+
+        let fraseFinal = "Hoy es " + dia + " " + numDia + " de " + mes + " del año " + anio;
+
+        document.getElementById("mensaje").innerHTML = fraseFinal;
+
+    </script>
+
+</body>
+</html>
